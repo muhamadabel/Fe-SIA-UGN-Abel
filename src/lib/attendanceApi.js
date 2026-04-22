@@ -15,7 +15,7 @@ import api from './axios';
  */
 export async function getLecturerClasses(academicPeriodId = '') {
     try {
-        const url = academicPeriodId 
+        const url = academicPeriodId
             ? `/lecturer/attendance/classes?id_academic_period=${academicPeriodId}`
             : `/lecturer/attendance/classes`;
         const response = await api.get(url);
@@ -159,7 +159,7 @@ export const closeAttendanceSession = async (scheduleId) => {
  */
 export const getStudentClassesForAttendance = async (academicPeriodId = '') => {
     try {
-        const url = academicPeriodId 
+        const url = academicPeriodId
             ? `/student/attendance/classes?id_academic_period=${academicPeriodId}`
             : `/student/attendance/classes`;
         const response = await api.get(url);

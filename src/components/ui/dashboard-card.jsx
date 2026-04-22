@@ -53,12 +53,15 @@ title,
 value,
 subtitle,
 icon,
+onClick,
 ...props 
 }, ref) => (
 <div
 ref={ref}
+onClick={onClick}
 className={cn(
     "bg-white border border-gray-200 shadow-lg p-4 sm:p-6",
+    onClick && "cursor-pointer hover:shadow-xl hover:-translate-y-1 transition-all duration-300",
     className
 )}
 style={{ borderRadius: '12px' }}

@@ -297,6 +297,81 @@ export const getDosen = async () => {
     throw (error.response?.data ?? error);
   }
 };
+
+/**
+ * Get all lecturers with staff profiles
+ * @returns {Promise} Response dengan data dosen
+ */
+export const getManagerLecturers = async () => {
+  try {
+    const response = await api.get('/manager/lecturers');
+    return response.data;
+  } catch (error) {
+    throw (error.response?.data ?? error);
+  }
+};
+
+/**
+ * Get BKD details for a specific lecturer (Manager View)
+ * @param {number} id_user_si - ID User SI dari Dosen
+ * @returns {Promise} Response dengan data BKD dosen
+ */
+export const getManagerDaftarBkd = async (id_user_si) => {
+  try {
+    const response = await api.get('/manager/bkd', {
+      params: { id_user_si }
+    });
+    return response.data;
+  } catch (error) {
+    throw (error.response?.data ?? error);
+  }
+};
+/**
+ * Get daftar pengajuan kenaikan jabatan dosen (status: diajukan)
+ * Manager only. GET /manager/bkd/pengajuan
+ * @returns {Promise} Response dengan list pengajuan
+ */
+export const getDaftarPengajuan = async () => {
+  try {
+    const response = await api.get('/manager/bkd/pengajuan');
+    return response.data;
+  } catch (error) {
+    throw (error.response?.data ?? error);
+  }
+};
+
+/**
+ * Validasi pengajuan kenaikan jabatan dosen
+ * Manager only. PUT /manager/bkd/pengajuan/{id_pengajuan}/validasi
+ * @param {number} idPengajuan - ID pengajuan
+ * @param {Object} payload - { status: 'divalidasi_manager'|'ditolak', catatan_manager?: string }
+ * @returns {Promise} Response hasil validasi
+ */
+export const validasiPengajuan = async (idPengajuan, payload) => {
+  try {
+    const response = await api.put(`/manager/bkd/pengajuan/${idPengajuan}/validasi`, payload);
+    return response.data;
+  } catch (error) {
+    throw (error.response?.data ?? error);
+  }
+};
+
+/**
+ * Validasi BKD dosen (Setuju / Tolak) oleh Manager
+ * PUT /manager/bkd/{id_bkd}/validasi-bkd
+ * @param {number} idBkd - ID BebanKerjaDosen
+ * @param {Object} payload - { aksi: 'setuju'|'tolak', catatan?: string }
+ * @returns {Promise} Response hasil validasi BKD
+ */
+export const validasiBkd = async (idBkd, payload) => {
+  try {
+    const response = await api.put(`/manager/bkd/${idBkd}/validasi-bkd`, payload);
+    return response.data;
+  } catch (error) {
+    throw (error.response?.data ?? error);
+  }
+};
+
 /**
  * Tambah dosen baru
  * @param {Object} dosenData - Data dosen baru
@@ -455,8 +530,81 @@ export const toggleAcademicPeriodStatus = async (periodId, data) => {
   }
 };
 
+/**
+ * Get slip gaji dosen untuk bulan & tahun tertentu (Manager View)
+ * @param {number} id_user_si - ID User SI dari Dosen
+ * @param {number} month - Bulan (1-12)
+ * @param {number} year - Tahun (misal 2026)
+ * @returns {Promise} Response dengan data slip gaji
+ */
+export const getManagerSlipGaji = async (id_user_si, month, year) => {
+  try {
+    const response = await api.get('/manager/slip-gaji', {
+      params: { id_user_si, month, year }
+    });
+    return response.data;
+  } catch (error) {
+    throw (error.response?.data ?? error);
+  }
+};
+
+/**
+ * Get Detail Presensi Matkul (Manager View)
+ * @param {number} id_user_si 
+ * @param {number} bulan 
+ * @param {number} tahun 
+ */
+export const getManagerLecturerAttendanceDetail = async (id_user_si, bulan, tahun) => {
+    try {
+        const response = await api.get(`/manager/lecturers/${id_user_si}/attendance-detail`, {
+            params: { bulan, tahun }
+        });
+        return response.data;
+    } catch (error) {
+        throw (error.response?.data ?? error);
+    }
+};
+
+/**
+ * Get Rekap Presensi Dosen (Manager View)
+ * @param {number} id_user_si 
+ * @param {number} bulan 
+ * @param {number} tahun 
+ */
+export const getManagerRekapPresensi = async (id_user_si, bulan, tahun) => {
+    try {
+        const response = await api.get(`/manager/lecturers/${id_user_si}/attendance-recap`, {
+            params: { bulan, tahun }
+        });
+        return response.data;
+    } catch (error) {
+        throw (error.response?.data ?? error);
+    }
+};
+
+/**
+ * Koreksi Status Presensi Dosen (Manager)
+ * @param {number} id_user_si 
+ * @param {number} id_schedule 
+ * @param {number} id_matkul 
+ * @param {string} status
+ * @param {string} tanggal_asli 
+ */
+export const koreksiPresensiDosen = async (id_user_si, id_schedule, id_matkul, status, tanggal_asli) => {
+    try {
+        const response = await api.put(`/manager/lecturers/attendance-koreksi`, {
+            id_user_si, id_schedule, id_matkul, status, tanggal_asli
+        });
+        return response.data;
+    } catch (error) {
+        throw (error.response?.data ?? error);
+    }
+};
+
 export default {
   getDashboardStatistics,
+  getDaftarPengajuan,
+  validasiPengajuan,
   getDetailedStatistics,
   getPrograms,
   getManagers,
@@ -469,6 +617,8 @@ export default {
   deleteSubject,
   getClasses,
   getDosen,
+  getManagerLecturers,
+  getManagerDaftarBkd,
   storeDosen,
   getMahasiswa,
   storeMahasiswa,
@@ -488,4 +638,8 @@ export default {
   getAcademicPeriodById,
   updateAcademicPeriod,
   toggleAcademicPeriodStatus,
+  getManagerSlipGaji,
+  getManagerLecturerAttendanceDetail,
+  getManagerRekapPresensi,
+  koreksiPresensiDosen,
 };

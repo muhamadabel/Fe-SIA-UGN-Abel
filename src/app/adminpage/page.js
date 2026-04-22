@@ -316,6 +316,7 @@ return (
         value={stat.value}
         subtitle={stat.subtitle}
         icon={stat.icon}
+        onClick={stat.id === 'total-teachers' ? () => router.push('/adminpage/dosen') : undefined}
         />
     ))}
     </div>

@@ -219,16 +219,16 @@ export default function DetailKehadiranDosen() {
 												<td className="py-5 px-4">{formatTanggal(item.tanggal)}</td>
 												<td className="py-5 px-4">{formatJam(item.jam_mulai)} - {formatJam(item.jam_selesai)}</td>
 												<td className="py-5 px-4">
-													{item.total_present > 0 ? (
-														// Sudah ada presensi mahasiswa = dosen sudah hadir
+													{(item.is_active || item.total_present > 0 || item.is_dosen_present) ? (
+														// Sesi QR aktif ATAU dosen/mahasiswa sudah hadir -> berubah abu-abu tidak bisa diklik
 														<div
-															className="px-8 py-2.5 rounded-full font-bold text-sm inline-block min-w-[140px]"
-															style={{ backgroundColor: '#BCE3C8', color: '#044B33' }}
+															className="px-8 py-2.5 rounded-full font-bold text-sm inline-block min-w-[140px] cursor-not-allowed"
+															style={{ backgroundColor: '#f3f4f6', color: '#9ca3af' }}
 														>
 															Hadir
 														</div>
 													) : (
-														// Belum ada presensi = dosen belum hadir
+														// Belum ada presensi sama sekali
 														<button
 															onClick={() => handleInputPresensi(item.id_schedule)}
 															className="px-8 py-2.5 rounded-full font-semibold text-sm text-white hover:opacity-90 transition-colors shadow-sm active:scale-95 inline-block min-w-[140px]"

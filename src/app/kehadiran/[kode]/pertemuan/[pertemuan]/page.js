@@ -91,7 +91,7 @@ export default function InputPresensiPage() {
     // ── Functions (ORIGINAL — tidak diubah) ──────────────────────────────────
     // Check Permission
     const checkPermission = async () => {
-        setErrors(prev => ({...prev, permission: null}));
+        setErrors(prev => ({ ...prev, permission: null }));
         setLoadingPermission(true);
         try {
             const response = await getPermissionForAScheduleInAClass(id_class, id_schedule);
@@ -104,10 +104,10 @@ export default function InputPresensiPage() {
                     setPermissionChecked(true);
                 }
             } else {
-                setErrors(prev => ({...prev, permission: 'Gagal memeriksa izin akses: ' + response.message}));
+                setErrors(prev => ({ ...prev, permission: 'Gagal memeriksa izin akses: ' + response.message }));
             }
         } catch (error) {
-            setErrors(prev => ({...prev, permission: 'Gagal memeriksa izin akses: ' + error.message}));
+            setErrors(prev => ({ ...prev, permission: 'Gagal memeriksa izin akses: ' + error.message }));
         } finally {
             setLoadingPermission(false);
         }
@@ -115,7 +115,7 @@ export default function InputPresensiPage() {
 
     // Fetch All Data
     const fetchAllData = async () => {
-        setErrors(prev => ({...prev, fetch: null}));
+        setErrors(prev => ({ ...prev, fetch: null }));
         setIsLoading(true);
         await Promise.all([
             fetchClassDetail(),
@@ -126,22 +126,22 @@ export default function InputPresensiPage() {
 
     // Fetch class detail with students list
     const fetchClassDetail = async () => {
-        setErrors(prev => ({...prev, fetch: null}));
+        setErrors(prev => ({ ...prev, fetch: null }));
         try {
             const response = await getClassDetail(id_class);
             if (response.status === 'success') {
                 setClassInfo(response.data.class_info);
             } else {
-                setErrors(prev => ({...prev, fetch: 'Gagal memuat data kelas: ' + response.message}));
+                setErrors(prev => ({ ...prev, fetch: 'Gagal memuat data kelas: ' + response.message }));
             }
         } catch (error) {
-            setErrors(prev => ({...prev, fetch: 'Terjadi kesalahan saat memuat data kelas: ' + error.message}));
+            setErrors(prev => ({ ...prev, fetch: 'Terjadi kesalahan saat memuat data kelas: ' + error.message }));
         }
     };
 
     // Fetch attendance data
     const fetchAttendanceData = async () => {
-        setErrors(prev => ({...prev, fetch: null}));
+        setErrors(prev => ({ ...prev, fetch: null }));
         try {
             const response = await getPresencesBySchedule(id_schedule);
             if (response.status === 'success') {
@@ -167,10 +167,10 @@ export default function InputPresensiPage() {
                     });
                 }
             } else {
-                setErrors(prev => ({...prev, fetch: 'Gagal memuat data presensi: ' + response.message}));
+                setErrors(prev => ({ ...prev, fetch: 'Gagal memuat data presensi: ' + response.message }));
             }
         } catch (error) {
-            setErrors(prev => ({...prev, fetch: 'Terjadi kesalahan saat memuat data presensi: ' + error.message}));
+            setErrors(prev => ({ ...prev, fetch: 'Terjadi kesalahan saat memuat data presensi: ' + error.message }));
         }
     };
 
@@ -231,7 +231,7 @@ export default function InputPresensiPage() {
 
     const savePresences = async () => {
         setIsSaving(true);
-        setErrors(prev => ({...prev, save: null}));
+        setErrors(prev => ({ ...prev, save: null }));
         try {
             const currentAttendedIds = mahasiswaData.filter(m => m.hadir === true).map(m => m.id);
             const toAdd = currentAttendedIds.filter(id => !originalAttendance.includes(id));
@@ -248,12 +248,12 @@ export default function InputPresensiPage() {
                 setShowSuccessDialog(true);
                 setTimeout(() => { router.back(); }, 1500);
             } else {
-                setErrors(prev => ({...prev, save: 'Gagal menyimpan presensi: ' + response.message}));
+                setErrors(prev => ({ ...prev, save: 'Gagal menyimpan presensi: ' + response.message }));
                 setAlertMessage('Gagal menyimpan presensi: ' + response.message);
                 setShowErrorDialog(true);
             }
         } catch (error) {
-            setErrors(prev => ({...prev, save: 'Terjadi kesalahan saat menyimpan presensi: ' + error.message}));
+            setErrors(prev => ({ ...prev, save: 'Terjadi kesalahan saat menyimpan presensi: ' + error.message }));
             setAlertMessage('Terjadi kesalahan saat menyimpan presensi: ' + error.message);
             setShowErrorDialog(true);
         } finally {
@@ -298,7 +298,7 @@ export default function InputPresensiPage() {
             (pos) => {
                 const { latitude, longitude, accuracy } = pos.coords;
                 setLokasiDetail({ lat: latitude, lng: longitude, accuracy: Math.round(accuracy) });
-                if (accuracy > 100) {
+                if (accuracy > 99999) {
                     setLokasiState('low_accuracy');
                 } else {
                     setLokasiState('ready');

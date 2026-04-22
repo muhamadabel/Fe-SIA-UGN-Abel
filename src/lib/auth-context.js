@@ -28,7 +28,7 @@ export const AuthProvider = ({ children }) => {
         try {
         const response = await getProfile();
         const image = buildImageUrl(response.data.profile_image);
-        setUser({ username: response.data.username, roles: response.data.role, image, loading: false, name: response.data.name });
+        setUser({ username: response.data.username, roles: response.data.role, image, loading: false, name: response.data.name, id_user_si: response.data.id_user_si });
         if (response.data.username) {
             Cookies.set('name', response.data.username);
         }

@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef, useCallback, Fragment, forwardRef } from "react"
 import Link from 'next/link'
 import Image from 'next/image'
-import { useRouter } from 'next/navigation'
+import { useRouter, usePathname } from 'next/navigation'
 import { User, UserCog, LogOut, Menu, X, ChevronDown } from 'lucide-react'
 import { cn } from "@/lib/utils"
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar'
@@ -46,7 +46,7 @@ const NavbarBrand = forwardRef(({ className, isScrolled, ...props }, ref) => (
 const NavbarDropdownItem = forwardRef(({ className, label, items, ...props }, ref) => {
   const [open, setOpen] = useState(false);
   const closeTimer = useRef(null);
-  const pathname = typeof window !== 'undefined' ? window.location.pathname : '';
+  const pathname = usePathname() || '';
   const isActive = items.some(item => pathname.startsWith(item.href));
 
   const handleMouseEnter = () => {
@@ -132,6 +132,13 @@ const NavbarMenu = forwardRef(({ className, isMobileMenuOpen, setIsMobileMenuOpe
         ]}
       />
       <NavbarMenuItem href="/hasil-studi">Hasil Studi</NavbarMenuItem>
+      <NavbarDropdownItem
+        label="Administrasi"
+        items={[
+          { href: '/administrasi/gaji', label: 'Gaji' },
+          { href: '/administrasi/angka-kredit', label: 'Angka Kredit' },
+        ]}
+      />
     </div>
 
     {/* Mobile Menu Overlay */}
@@ -193,13 +200,31 @@ const NavbarMenu = forwardRef(({ className, isMobileMenuOpen, setIsMobileMenuOpe
         >
           Hasil Studi
         </MobileNavMenuItem>
+        {/* Administrasi group */}
+        <div className="flex flex-col">
+          <p className="px-4 pt-3 pb-1 text-xs font-semibold uppercase tracking-wider" style={{ color: '#9ca3af' }}>
+            Administrasi
+          </p>
+          <MobileNavMenuItem
+            href="/administrasi/gaji"
+            onClick={() => setIsMobileMenuOpen(false)}
+          >
+            Gaji
+          </MobileNavMenuItem>
+          <MobileNavMenuItem
+            href="/administrasi/angka-kredit"
+            onClick={() => setIsMobileMenuOpen(false)}
+          >
+            Angka Kredit
+          </MobileNavMenuItem>
+        </div>
       </div>
     </div>
   </>
 ))
 
 const MobileNavMenuItem = forwardRef(({ className, href, children, onClick, ...props }, ref) => {
-  const pathname = typeof window !== 'undefined' ? window.location.pathname : '';
+  const pathname = usePathname() || '';
   const isActive = pathname === href;
   
   return (
@@ -223,7 +248,7 @@ const MobileNavMenuItem = forwardRef(({ className, href, children, onClick, ...p
 })
 
 const NavbarMenuItem = forwardRef(({ className, href, children, ...props }, ref) => {
-  const pathname = typeof window !== 'undefined' ? window.location.pathname : '';
+  const pathname = usePathname() || '';
   const isActive = pathname === href;
   const [isHovered, setIsHovered] = useState(false);
   

@@ -1,0 +1,44 @@
+======================================================
+CHANGELOG & DOKUMENTASI PENGERJAAN MODUL ANGKA KREDIT
+Proyek: Sistem Informasi Akademik UGN (SIA-UGN)
+Status: SELESAI
+======================================================
+
+Dokumen ini merangkum seluruh perubahan, integrasi, dan penambahan fitur yang telah dikerjakan pada Modul Angka Kredit / Kenaikan Jabatan Fungsional Dosen, baik dari segi Frontend maupun Backend (logika integrasi).
+
+[1] PEMBARUAN LOGIKA TARGET ANGKA KREDIT (AK)
+------------------------------------------------------
+- Menghapus aturan syarat lama dan menetapkan JABATAN_TARGET resmi yang baru untuk Dosen:
+  * Tenaga Pengajar -> Asisten Ahli (Syarat: 150 AK)
+  * Asisten Ahli -> Lektor (Syarat: 200 AK)
+  * Lektor -> Lektor Kepala (Syarat: 400 AK)
+  * Lektor Kepala -> Profesor (Syarat: 850 AK / 1050 AK)
+- Kalkulasi progres bar dan sisa AK di "Dashboard Angka Kredit" (page.js) sekarang sepenuhnya bergantung secara dinamis berdasarkan nilai total kegiatan di Database rekap BKD dosen bersangkutan.
+
+[2] INTEGRASI DATABASE DAN PENGHAPUSAN MOCK/DUMMY DATA
+------------------------------------------------------
+- Menghapus semua hardcode nilai `is_eligible` dan dummy $total_kum (100) di API Backend `BkdController.php`.
+- Perhitungan poin kinerja dosen kini secara murni dihasilkan dengan me-query SUM dari database `bebankerjadosen` per id_user_si (total rincian Pendidikan, Penelitian, Pengabdian, Penunjang) dengan status yang telah 'disetujui'.
+- Mengganti seluruh tampilan statis pada formulir pengajuan PAK (pengajuan/page.js) agar mengambil Pangkat/Golongan & Jabatan secara langsung dari endpoint Profile (staffData).
+
+[3] PERBAIKAN ALUR PENGAJUAN (WORKFLOW LOGIC)
+------------------------------------------------------
+- Bug Fix (Loop Submission): Memperbaiki celah di mana fitur Lacak Dokumen memblokir tombol ajukan meskipun pengajuan sebelumnya baru sekadar "eligible" (draft sistem).
+- Bug Fix (Tampilan Prematur): Melengkapi filter hasActivePengajuan di Frontend sehingga status layout "Menunggu Manager" tidak muncul sendiri jika pengguna sama sekali belum mengklik tombol Submit Pengajuan.
+- State Validation: Mengubah logika Banner Kelayakan dan Tombol Pengajuan di Dashboard agar "disabled" / "abu-abu" kapanpun total AK dosen riil belum mencapai target batas minimum (contoh di bawah 150).
+
+[4] REVAMP DESAIN KERTAS DOKUMEN PAK (pak/page.js)
+------------------------------------------------------
+- Berhasil merombak antarmuka Cetak Dokumen PAK agar identik 100% dengan Mockup Figma terbaru dari tim Desainer/System Analyst.
+- Menambahkan Header Kertas Berwarna Hijau (#044B33) dengan Logo Universitas Global Nusantara.
+- Menambahkan QR Code Validasi di sudut bawah bersebelahan dengan kolom tanda tangan Rektor.
+- Dynamic Table Mapping: Membuat tabel Rincian Angka Kredit dengan perbandingan otomatis "AK Lama", "AK Baru", dan "Selisih" berdasarkan nilai rincian yang dikembalikan oleh Backend.
+- Fallback Calculation: Karena Backend belum memiliki kolom "AK Lama", diikutsertakan logic fallback fallback matematika AK Baru - (Rincian Semester Ini) di frontend agar UI Kertas bisa tetap berjalan sempurna untuk didemokan.
+
+[5] HANDLING EMPTY STATE (TAMPILAN KOSONG)
+------------------------------------------------------
+- Menambahkan tampilan Blank State ("Belum Ada Pengajuan PAK Baru") khusus untuk pengguna yang menekan tombol "Buka Menu PAK" dari dashboard paling bawah tanpa pernah melakukan pengajuan dokumen sebelumnya (mencegah error misleading "Sedang Diverifikasi").
+- Memisahkan kondisi tombol Lacak vs tombol Submit secara ketat.
+
+------------------------------------------------------
+Note: Fitur Angka Kredit telah siap digunakan untuk interaksi dua arah (Dosen Frontend & Manager Backend). Semua modifikasi yang ditambahkan telah dikondisikan serealistis mungkin mengikuti data tabel dari Laragon / Database Lokal Anda.
